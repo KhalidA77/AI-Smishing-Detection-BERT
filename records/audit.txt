@@ -1,0 +1,5 @@
+Training rows: 340 Labels: {'1': 170, '0': 170}
+Unique texts: 307 Extra rows: 33
+Example rows: 50 Exact text matches: 0
+Expected steps: 86 Recorded: 86
+Matches archived weights: True
