@@ -31,18 +31,36 @@ I checked the archived CSVs for duplicates. The training file had 33 extra rows 
 
 The files in records preserve the original Python scripts and trainer state. The root web.py is a later revision that disables debug mode, loads files locally and replaces “Safe” with “No warning — safety unverified.” The screenshot shows the original interface. This is a classroom prototype.
 
-## Run locally with the archived files
+## Run the demo locally
 
-The public source package excludes the large checkpoint and raw SMS files. It includes the matching tokenizer and configuration. To run the app, copy the original model.safetensors into smishing-bert-model. For the optional audit, place smishing_data.csv and AI_Smishing_Examples.csv beside audit.py.
+Requirements: Python 3.11 or later and an internet connection to download the model and install the dependencies. Inference runs locally after setup; no API key or training dataset is required.
 
-From the project root in Windows Command Prompt with Python 3.11 or later, run
+1. Clone this repository or download and extract the source code ZIP from [release v1.0.0](https://github.com/KhalidA77/AI-Smishing-Detection-BERT/releases/tag/v1.0.0).
+2. Download [model.safetensors (418 MB)](https://github.com/KhalidA77/AI-Smishing-Detection-BERT/releases/download/v1.0.0/model.safetensors) and place it inside the existing `smishing-bert-model/` folder, alongside the tokenizer and configuration files. The expected path is `smishing-bert-model/model.safetensors`.
+3. Open a terminal in the project root (the folder containing `web.py` and `requirements.txt`). Create a virtual environment and install the dependencies.
+
+**Windows (Command Prompt):**
 
 ```bat
-python audit.py
 python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python web.py
 ```
 
-Skip the audit command if you only have the model. Open http://127.0.0.1:5000 and enter fictional text. Stop with Ctrl+C. The archived training script requires pandas, datasets and accelerate in addition to the demo dependencies. Run it only in a separate directory with a copy of the training CSV to preserve the saved checkpoint.
+**macOS / Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python web.py
+```
+
+4. Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser and enter a fictional SMS message to try the demo. Stop the server with Ctrl+C.
+
+### Optional: audit the archived data
+
+The raw SMS CSVs are not included in the public release. If you have the original archived files, place `smishing_data.csv` and `AI_Smishing_Examples.csv` beside `audit.py` and run `python audit.py` from the project root. This is not required to run the demo.
+
+The archived training script requires pandas, datasets and accelerate in addition to the demo dependencies. Run it only in a separate directory with a copy of the training CSV to preserve the saved checkpoint.
